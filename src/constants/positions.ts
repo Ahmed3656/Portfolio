@@ -1,1 +1,6 @@
-export const pos = ['Software Engineer.', 'Full Stack Engineer.', 'Frontend Engineer.', 'Backend Engineer.'];
+export const pos = [
+  'Software Engineer.',
+  'Backend & Infrastructure Engineer.',
+  'Full-Stack Engineer.',
+  'Systems Architecture Enthusiast.',
+];

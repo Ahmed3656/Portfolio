@@ -1,0 +1,37 @@
+<svg width="1200" height="800" viewBox="0 0 1200 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="800" rx="40" fill="#050816"/>
+  <rect x="54" y="54" width="1092" height="692" rx="32" fill="#0B1026" stroke="#2D365F" stroke-width="2"/>
+  <circle cx="1008" cy="150" r="146" fill="#1D4ED8" opacity=".18"/>
+  <circle cx="234" cy="650" r="180" fill="#22D3EE" opacity=".1"/>
+  <path d="M218 400C218 309.426 291.426 236 382 236H818C908.574 236 982 309.426 982 400C982 490.574 908.574 564 818 564H382C291.426 564 218 490.574 218 400Z" fill="#0F172A" stroke="#334155" stroke-width="2"/>
+  <path d="M600 236V564" stroke="#1E293B" stroke-width="2"/>
+  <path d="M382 400H818" stroke="#1E293B" stroke-width="2"/>
+  <circle cx="600" cy="400" r="74" fill="#22C55E" fill-opacity=".12" stroke="#22C55E" stroke-width="3"/>
+  <circle cx="600" cy="400" r="28" fill="#22C55E"/>
+  <path d="M585 399.999L596 411L618 389" stroke="#052E16" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="126" y="110" width="250" height="112" rx="22" fill="#111827" stroke="#38BDF8" stroke-width="2"/>
+  <text x="158" y="154" fill="#E0F2FE" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">Player Profiles</text>
+  <text x="158" y="188" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="18">Social graph + media</text>
+  <rect x="824" y="110" width="250" height="112" rx="22" fill="#111827" stroke="#A78BFA" stroke-width="2"/>
+  <text x="856" y="154" fill="#F3E8FF" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">Scout Portal</text>
+  <text x="856" y="188" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="18">Discovery + events</text>
+  <rect x="126" y="578" width="250" height="112" rx="22" fill="#111827" stroke="#F59E0B" stroke-width="2"/>
+  <text x="158" y="622" fill="#FEF3C7" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">Moderation</text>
+  <text x="158" y="656" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="18">Review queues</text>
+  <rect x="824" y="578" width="250" height="112" rx="22" fill="#111827" stroke="#FB7185" stroke-width="2"/>
+  <text x="856" y="622" fill="#FFE4E6" font-family="Inter, Arial, sans-serif" font-size="26" font-weight="700">Notifications</text>
+  <text x="856" y="656" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="18">Redis/BullMQ jobs</text>
+  <rect x="454" y="112" width="292" height="96" rx="22" fill="#111827" stroke="#22C55E" stroke-width="2"/>
+  <text x="494" y="150" fill="#DCFCE7" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700">NestJS API Core</text>
+  <text x="494" y="182" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="17">Auth, RBAC, messaging</text>
+  <rect x="454" y="592" width="292" height="96" rx="22" fill="#111827" stroke="#60A5FA" stroke-width="2"/>
+  <text x="494" y="630" fill="#DBEAFE" font-family="Inter, Arial, sans-serif" font-size="24" font-weight="700">PostgreSQL Data</text>
+  <text x="494" y="662" fill="#94A3B8" font-family="Inter, Arial, sans-serif" font-size="17">Scouting, events, content</text>
+  <path d="M376 166H454" stroke="#38BDF8" stroke-width="3" stroke-linecap="round"/>
+  <path d="M746 166H824" stroke="#A78BFA" stroke-width="3" stroke-linecap="round"/>
+  <path d="M376 634H454" stroke="#F59E0B" stroke-width="3" stroke-linecap="round"/>
+  <path d="M746 634H824" stroke="#FB7185" stroke-width="3" stroke-linecap="round"/>
+  <path d="M600 208V326" stroke="#22C55E" stroke-width="3" stroke-linecap="round"/>
+  <path d="M600 474V592" stroke="#60A5FA" stroke-width="3" stroke-linecap="round"/>
+  <text x="114" y="734" fill="#64748B" font-family="Inter, Arial, sans-serif" font-size="18">Football Talent Discovery Platform - system architecture</text>
+</svg>

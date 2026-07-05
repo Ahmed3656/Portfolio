@@ -9,12 +9,12 @@ type ProjectsGridProps = {
   priorityThreshold?: number;
 };
 
-export const ProjectsGrid: React.FC<ProjectsGridProps> = ({ priorityThreshold = 2 }) => {
+export const ProjectsGrid: React.FC<ProjectsGridProps> = ({ priorityThreshold = 1 }) => {
   const [hoveredIndex, setHoveredIndex] = React.useState<number | null>(null);
 
   const isLargeProject = (project: Project): boolean => {
-    // Show as large if priority is above threshold or if it's the first few projects
-    return project.priority !== undefined && project.priority >= priorityThreshold;
+    // Lower numbers are higher priority, so priority 1 gets the featured layout.
+    return project.priority !== undefined && project.priority <= priorityThreshold;
   };
 
   return (

@@ -16,9 +16,12 @@ export const FloatingDock = ({
   const mouseX = useMotionValue(Infinity);
   return (
     <motion.div
-      onMouseMove={(e) => mouseX.set(e.pageX)}
+      onMouseMove={(e) => mouseX.set(e.clientX)}
       onMouseLeave={() => mouseX.set(Infinity)}
-      className={clx('mx-auto flex h-16 gap-4 items-end rounded-2xl bg-gray-50 dark:bg-black-200 px-4 pb-3', className)}
+      className={clx(
+        'mx-auto flex h-16 gap-4 items-end rounded-2xl border border-white/10 bg-gray-50/95 px-4 pb-3 shadow-2xl shadow-black/20 backdrop-blur-md dark:bg-black-200/90',
+        className,
+      )}
     >
       {items.map((item) => (
         <IconContainer mouseX={mouseX} key={item.title} {...item} />
@@ -75,15 +78,23 @@ function IconContainer({
   });
 
   const [hovered, setHovered] = useState(false);
+  const isExternal = href.startsWith('http') || href.startsWith('mailto:');
 
   return (
-    <Link href={href}>
+    <Link
+      href={href}
+      aria-label={title}
+      target={isExternal ? '_blank' : undefined}
+      rel={isExternal ? 'noreferrer' : undefined}
+      onFocus={() => setHovered(true)}
+      onBlur={() => setHovered(false)}
+    >
       <motion.div
         ref={ref}
         style={{ width, height }}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className="aspect-square rounded-full bg-gray-200 dark:bg-black-100 border border-white/[0.2] center relative"
+        className="aspect-square rounded-full bg-gray-200 dark:bg-black-100 border border-white/[0.2] center relative focus-within:ring-2 focus-within:ring-blue-100/50"
       >
         <AnimatePresence>
           {hovered && (

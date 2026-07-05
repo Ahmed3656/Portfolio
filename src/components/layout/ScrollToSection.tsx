@@ -37,3 +37,9 @@ export const useScrollToSection = () => {
     };
   }, []);
 };
+
+export const ScrollToSection = () => {
+  useScrollToSection();
+
+  return null;
+};

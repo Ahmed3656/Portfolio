@@ -38,7 +38,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
       className={clx(
-        'relative rounded-2xl group cursor-pointer',
+        'relative rounded-2xl group cursor-pointer focus-within:outline-none focus-within:ring-2 focus-within:ring-blue-100/40',
         gridClasses || (isLarge ? 'md:col-span-2 md:row-span-2' : 'md:col-span-1 md:row-span-1'),
       )}
     >

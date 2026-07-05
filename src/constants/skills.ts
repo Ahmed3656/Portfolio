@@ -9,6 +9,7 @@ export const mySkills = [
 
   'Next.js',
   'React.js',
+  'NestJS',
   'Express.js',
   'Spring Boot',
   '.NET',
@@ -16,16 +17,23 @@ export const mySkills = [
   'Tailwind',
   'Bootstrap',
 
+  'SQL Server',
   'PostgreSQL',
+  'MySQL',
   'MongoDB',
+  'Redis',
 
   'Node.js',
   'REST APIs',
   'GraphQL API',
+  'TypeORM',
+  'BullMQ',
 
   'Git',
   'Linux',
+  'PM2',
   'Docker',
+  'Windows Server',
 ];
 
 export const skillCategories = [
@@ -39,14 +47,14 @@ export const skillCategories = [
   },
   {
     name: 'Backend',
-    skills: ['Node.js', 'Express.js', 'Spring Boot', '.NET', 'REST APIs', 'GraphQL API'],
+    skills: ['Node.js', 'NestJS', 'Spring Boot', '.NET', 'REST APIs', 'GraphQL API'],
   },
   {
     name: 'Databases',
-    skills: ['PostgreSQL', 'MongoDB', 'SQL'],
+    skills: ['SQL Server', 'PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'SQL'],
   },
   {
-    name: 'Tools',
-    skills: ['Git', 'Linux', 'Docker', 'Kubernetes'],
+    name: 'Infrastructure & Tools',
+    skills: ['Git', 'Linux', 'Windows Server', 'PM2', 'Docker', 'Kubernetes', 'BullMQ'],
   },
 ];

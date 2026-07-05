@@ -12,13 +12,13 @@ type HeaderProps = {
 
 export const Header = ({ title, subtitle, className = '', animationDelay = 0 }: HeaderProps) => (
   <motion.div
-    initial={false}
+    initial={{ opacity: 0, y: 20 }}
     whileInView={{ opacity: 1, y: 0 }}
     viewport={{ once: true }}
     transition={{ duration: 0.6, delay: animationDelay }}
-    className={`text-center mb-16 ${className}`}
+    className={`text-center mb-12 sm:mb-16 ${className}`}
   >
-    <h2 className="text-5xl md:text-6xl font-bold mb-4">
+    <h2 className="text-4xl sm:text-5xl md:text-6xl font-bold mb-4">
       <span className="bg-clip-text text-transparent bg-gradient-to-r from-[#fcfeff] via-[#c8cbd1] to-[#fcfeff]">
         {title}
       </span>

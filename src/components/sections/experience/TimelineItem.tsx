@@ -13,11 +13,13 @@ type TimelineItemProps = {
 };
 
 export const TimelineItem: React.FC<TimelineItemProps> = ({ experience, isSelected, onClick, variants }) => (
-  <motion.div
+  <motion.button
+    type="button"
     variants={variants}
     onClick={onClick}
+    aria-pressed={isSelected}
     className={clx(
-      'relative pl-20 cursor-pointer group transition-all duration-300',
+      'relative w-full pl-20 text-left cursor-pointer group transition-all duration-300 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-100/40 rounded-lg',
       isSelected ? 'opacity-100' : 'opacity-60 hover:opacity-80',
     )}
   >
@@ -46,7 +48,12 @@ export const TimelineItem: React.FC<TimelineItemProps> = ({ experience, isSelect
         {experience.title}
       </h3>
       <p className="text-sm text-gray-500">{experience.company}</p>
-      <p className="text-xs text-gray-600">{experience.duration}</p>
+      <p className="text-xs text-gray-600">
+        {experience.duration}
+        {experience.duration.toLowerCase().includes('present') && (
+          <span className="ml-2 rounded-full bg-emerald-400/10 px-2 py-0.5 text-emerald-200">Now</span>
+        )}
+      </p>
     </div>
-  </motion.div>
+  </motion.button>
 );

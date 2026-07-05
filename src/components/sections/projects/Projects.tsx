@@ -13,7 +13,7 @@ type ProjectsProps = {
   viewAllText?: string;
 };
 
-export const Projects: React.FC<ProjectsProps> = ({ priorityThreshold = 2 }) => {
+export const Projects: React.FC<ProjectsProps> = ({ priorityThreshold = 1 }) => {
   return (
     <div id="projects" className="relative py-20 overflow-hidden">
       <div className="absolute inset-0 bg-cross-neutral-300 dark:bg-cross-neutral-800 pointer-events-none" />

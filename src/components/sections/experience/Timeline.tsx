@@ -24,7 +24,7 @@ export const Timeline: React.FC<TimelineProps> = ({ experiences, selectedIndex, 
       <div className="absolute left-8 -translate-x-1/2 top-1 bottom-0 w-0.5 bg-gradient-to-b from-blue-500 via-blue-500 to-transparent"></div>
 
       {/* Timeline Items */}
-      <div className="space-y-20">
+      <div className="space-y-10">
         {experiences.map((exp, index) => (
           <TimelineItem
             key={exp.id}
