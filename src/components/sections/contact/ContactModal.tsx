@@ -4,7 +4,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { modalVariants } from '@/variants';
 import { AnimatePresence, motion } from 'framer-motion';
 
-import { ConnectOptions, MessageForm, ModalHeader, TabNavigation } from '@/components';
+import { ConnectOptions } from './ConnectOptions';
+import { MessageForm } from './MessageForm';
+import { ModalHeader } from './ModalHeader';
+import { TabNavigation } from './TabNavigation';
 
 type ContactModalProps = {
   isOpen: boolean;
@@ -16,48 +19,63 @@ export const ContactModal = ({ isOpen, onClose }: ContactModalProps) => {
   const modalRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (!isOpen) return;
+
     const handleClickOutside = (event: MouseEvent) => {
       if (modalRef.current && !modalRef.current.contains(event.target as Node)) {
         onClose();
       }
     };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose();
+    };
 
-    if (isOpen) {
-      document.addEventListener('mousedown', handleClickOutside);
-    }
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
 
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+      document.body.style.overflow = previousOverflow;
     };
   }, [isOpen, onClose]);
+
+  useEffect(() => {
+    if (isOpen) modalRef.current?.focus();
+  }, [isOpen]);
 
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.div
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
           <motion.div
             ref={modalRef}
-            className="relative w-full max-w-md overflow-hidden rounded-2xl bg-black-100 border border-white/10 shadow-xl"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Contact Ahmed"
+            tabIndex={-1}
+            className="relative max-h-[calc(100dvh-2rem)] w-full max-w-md overflow-y-auto rounded-2xl border border-line-strong bg-surface shadow-[0_40px_120px_-30px_rgba(0,0,0,0.9)] focus:outline-none"
             variants={modalVariants}
             initial="hidden"
             animate="visible"
             exit="exit"
           >
-            <div className="absolute inset-0 overflow-hidden">
-              <div className="absolute -left-20 top-0 h-40 w-40 rounded-full bg-purple/20 blur-3xl" />
-              <div className="absolute -right-20 bottom-0 h-40 w-40 rounded-full bg-blue-100/20 blur-3xl" />
+            <div className="pointer-events-none absolute inset-0 overflow-hidden rounded-2xl" aria-hidden>
+              <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-signal/10 blur-3xl" />
             </div>
 
             <div className="relative z-10">
-              <ModalHeader title="Let's Connect" onClose={onClose} />
+              <ModalHeader title="Let's talk" onClose={onClose} />
               <TabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
 
-              <div className="p-4">
+              <div className="p-5">
                 <AnimatePresence mode="wait">
                   {activeTab === 'message' ? (
                     <MessageForm key="message-form" onClose={onClose} />

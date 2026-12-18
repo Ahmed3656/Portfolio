@@ -109,7 +109,7 @@ const ToastItem: React.FC<ToastItemProps> = ({ toast, onRemove }) => {
   };
 
   const getStyleClasses = () => {
-    const baseClasses = 'bg-black-200 border border-white/10 backdrop-blur-md';
+    const baseClasses = 'bg-surface-raised/95 border border-line-strong backdrop-blur-md';
 
     switch (toast.type) {
       case 'success':

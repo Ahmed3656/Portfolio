@@ -24,7 +24,37 @@ const config = {
       },
     },
     extend: {
+      fontFamily: {
+        sans: ['var(--font-geist-sans)', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-geist-mono)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        display: ['var(--font-geist-mono)', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+      },
       colors: {
+        canvas: '#0b0c0f',
+        surface: {
+          DEFAULT: '#111318',
+          raised: '#171a21',
+        },
+        line: {
+          DEFAULT: 'rgba(236, 237, 238, 0.09)',
+          strong: 'rgba(236, 237, 238, 0.16)',
+        },
+        fg: {
+          DEFAULT: '#ecedee',
+          muted: '#9a9ca3',
+          faint: '#757882',
+        },
+        signal: {
+          DEFAULT: '#4d7cff',
+          bright: '#7a9cff',
+          soft: 'rgba(77, 124, 255, 0.14)',
+          fill: '#3366ff',
+          ink: '#ffffff',
+        },
+        ember: {
+          DEFAULT: '#ff6b4a',
+          soft: 'rgba(255, 107, 74, 0.1)',
+        },
         black: {
           DEFAULT: '#000',
           100: '#000319',

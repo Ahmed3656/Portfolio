@@ -1,11 +1,13 @@
 export type ExperienceItem = {
-  id: number;
+  id: string;
   title: string;
   company: string;
+  team?: string;
   location: string;
-  duration: string;
-  description: string;
-  responsibilities: string[];
-  skills: string[];
-  tools: string[];
+  start: string;
+  end: string;
+  current?: boolean;
+  summary: string;
+  highlights: string[];
+  stack: string[];
 };

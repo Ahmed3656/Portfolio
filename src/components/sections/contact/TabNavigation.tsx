@@ -1,37 +1,47 @@
 'use client';
 
 import React from 'react';
-import { tabVariants } from '@/variants';
 import { motion } from 'framer-motion';
 
+import { clx } from '@/utils';
+
+type Tab = 'message' | 'connect';
+
 type TabNavigationProps = {
-  activeTab: string;
-  onTabChange: (tab: 'message' | 'connect') => void;
+  activeTab: Tab;
+  onTabChange: (tab: Tab) => void;
 };
 
-export const TabNavigation = ({ activeTab, onTabChange }: TabNavigationProps) => {
-  return (
-    <div className="flex border-b border-white/10">
-      <motion.button
-        className={`flex-1 py-3 px-4 font-medium ${activeTab === 'message' ? 'text-white' : 'text-white/70'}`}
-        onClick={() => onTabChange('message')}
-        variants={tabVariants}
-        animate={activeTab === 'message' ? 'active' : 'inactive'}
-        whileHover={{ backgroundColor: 'rgba(255, 255, 255, 0.05)' }}
-        whileTap={{ scale: 0.98 }}
-      >
-        Send Message
-      </motion.button>
-      <motion.button
-        className={`flex-1 py-3 px-4 font-medium ${activeTab === 'connect' ? 'text-white' : 'text-white/70'}`}
-        onClick={() => onTabChange('connect')}
-        variants={tabVariants}
-        animate={activeTab === 'connect' ? 'active' : 'inactive'}
-        whileHover={{ backgroundColor: 'rgba(255, 255, 255, 0.05)' }}
-        whileTap={{ scale: 0.98 }}
-      >
-        Connect Directly
-      </motion.button>
-    </div>
-  );
-};
+const tabs: { id: Tab; label: string }[] = [
+  { id: 'message', label: 'Send a message' },
+  { id: 'connect', label: 'Connect directly' },
+];
+
+export const TabNavigation = ({ activeTab, onTabChange }: TabNavigationProps) => (
+  <div className="flex border-b border-line" role="tablist">
+    {tabs.map((tab) => {
+      const active = activeTab === tab.id;
+      return (
+        <button
+          key={tab.id}
+          type="button"
+          role="tab"
+          aria-selected={active}
+          onClick={() => onTabChange(tab.id)}
+          className={clx(
+            'relative flex-1 px-4 py-3 text-sm font-medium transition-colors',
+            active ? 'text-fg' : 'text-fg-faint hover:text-fg-muted',
+          )}
+        >
+          {tab.label}
+          {active && (
+            <motion.span
+              layoutId="contact-tab"
+              className="absolute inset-x-4 -bottom-px h-0.5 rounded-full bg-signal"
+            />
+          )}
+        </button>
+      );
+    })}
+  </div>
+);

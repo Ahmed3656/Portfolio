@@ -19,7 +19,7 @@ export const useScrollToSection = () => {
       const targetElement = document.getElementById(id);
 
       if (targetElement) {
-        const navbarOffset = 100;
+        const navbarOffset = id === 'top' ? 0 : 24;
         const elementPosition = targetElement.getBoundingClientRect().top;
         const offsetPosition = elementPosition + window.pageYOffset - navbarOffset;
 

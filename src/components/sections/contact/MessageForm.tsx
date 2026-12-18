@@ -69,13 +69,13 @@ export const MessageForm: React.FC<MessageFormProps> = ({ onClose }) => {
       transition={{ duration: 0.3 }}
     >
       {/* Content Filter Notice */}
-      <div className="flex items-center space-x-2 text-sm text-white-100">
+      <div className="flex items-center space-x-2 text-sm text-fg-muted">
         <FaShieldAlt className="w-4" />
         <span>Messages are filtered for spam and inappropriate content</span>
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="name" className="block text-sm font-medium text-white">
+        <label htmlFor="name" className="block text-sm font-medium text-fg">
           Name *
         </label>
         <input
@@ -84,7 +84,7 @@ export const MessageForm: React.FC<MessageFormProps> = ({ onClose }) => {
           name="name"
           value={formData.name}
           onChange={handleInputChange}
-          className="w-full rounded-lg border border-white/10 bg-black-300 px-4 py-3 text-white placeholder-white-100 focus:border-purple/50 focus:outline-none focus:ring-2 focus:ring-purple/20 transition-all backdrop-blur-sm"
+          className="w-full rounded-lg border border-line bg-canvas px-4 py-3 text-fg placeholder:text-fg-faint focus:border-signal/60 focus:outline-none focus:ring-2 focus:ring-signal/20 transition-all backdrop-blur-sm"
           placeholder="Your full name"
           required
           maxLength={100}
@@ -92,7 +92,7 @@ export const MessageForm: React.FC<MessageFormProps> = ({ onClose }) => {
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="email" className="block text-sm font-medium text-white">
+        <label htmlFor="email" className="block text-sm font-medium text-fg">
           Email *
         </label>
         <input
@@ -101,14 +101,14 @@ export const MessageForm: React.FC<MessageFormProps> = ({ onClose }) => {
           name="email"
           value={formData.email}
           onChange={handleInputChange}
-          className="w-full rounded-lg border border-white/10 bg-black-300 px-4 py-3 text-white placeholder-white-100 focus:border-purple/50 focus:outline-none focus:ring-2 focus:ring-purple/20 transition-all backdrop-blur-sm"
+          className="w-full rounded-lg border border-line bg-canvas px-4 py-3 text-fg placeholder:text-fg-faint focus:border-signal/60 focus:outline-none focus:ring-2 focus:ring-signal/20 transition-all backdrop-blur-sm"
           placeholder="your.email@example.com"
           required
         />
       </div>
 
       <div className="space-y-2">
-        <label htmlFor="message" className="block text-sm font-medium text-white">
+        <label htmlFor="message" className="block text-sm font-medium text-fg">
           Message *
         </label>
         <div className="relative">
@@ -118,19 +118,21 @@ export const MessageForm: React.FC<MessageFormProps> = ({ onClose }) => {
             value={formData.message}
             onChange={handleInputChange}
             rows={5}
-            className="w-full rounded-lg border border-white/10 bg-black-300 px-4 py-3 text-white placeholder-white-100 focus:border-purple/50 focus:outline-none focus:ring-2 focus:ring-purple/20 transition-all resize-none backdrop-blur-sm"
+            className="w-full rounded-lg border border-line bg-canvas px-4 py-3 text-fg placeholder:text-fg-faint focus:border-signal/60 focus:outline-none focus:ring-2 focus:ring-signal/20 transition-all resize-none backdrop-blur-sm"
             placeholder="Tell me about your project, question, or how I can help you..."
             required
             minLength={10}
             maxLength={5000}
           />
-          <div className="absolute bottom-2 right-2 text-xs text-white-100">{formData.message.length}/5000</div>
+          <div className="absolute bottom-2 right-2 font-mono text-xs text-fg-faint">
+            {formData.message.length}/5000
+          </div>
         </div>
       </div>
 
       <motion.button
         type="submit"
-        className="relative w-full overflow-hidden rounded-lg bg-gradient-to-r from-purple to-blue-100 px-6 py-3 font-semibold text-black shadow-lg hover:shadow-purple/25 focus:outline-none focus:ring-2 focus:ring-purple/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+        className="relative w-full overflow-hidden rounded-lg bg-signal-fill px-6 py-3 font-semibold text-white hover:bg-signal focus:outline-none focus:ring-2 focus:ring-signal/50 transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
         whileHover={{ scale: 1.02 }}
         whileTap={{ scale: 0.98 }}
         disabled={isSubmitting}
@@ -152,7 +154,7 @@ export const MessageForm: React.FC<MessageFormProps> = ({ onClose }) => {
         </span>
       </motion.button>
 
-      <p className="text-xs text-white-100 text-center">
+      <p className="font-mono text-xs text-fg-faint text-center">
         Your message will be sent securely. I typically respond within 24 hours.
       </p>
     </motion.form>

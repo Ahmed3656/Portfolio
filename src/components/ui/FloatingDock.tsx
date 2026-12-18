@@ -1,100 +1,77 @@
 'use client';
 
 import React, { useRef, useState } from 'react';
-import { AnimatePresence, motion, MotionValue, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import Link from 'next/link';
+import { AnimatePresence, motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
 
 import { clx } from '@/utils';
 
-export const FloatingDock = ({
-  items,
-  className,
-}: {
-  items: { title: string; icon: React.ReactNode; href: string }[];
-  className?: string;
-}) => {
+import type { MotionValue } from 'framer-motion';
+
+export type DockItem = {
+  title: string;
+  icon: React.ReactNode;
+  href: string;
+};
+
+const spring = { mass: 0.1, stiffness: 150, damping: 12 };
+
+/** macOS-style dock: icons grow as the pointer gets closer and show a label on hover or focus. */
+export const FloatingDock = ({ items, className }: { items: DockItem[]; className?: string }) => {
   const mouseX = useMotionValue(Infinity);
+
   return (
     <motion.div
-      onMouseMove={(e) => mouseX.set(e.clientX)}
+      onMouseMove={(event) => mouseX.set(event.clientX)}
       onMouseLeave={() => mouseX.set(Infinity)}
       className={clx(
-        'mx-auto flex h-16 gap-4 items-end rounded-2xl border border-white/10 bg-gray-50/95 px-4 pb-3 shadow-2xl shadow-black/20 backdrop-blur-md dark:bg-black-200/90',
+        'mx-auto flex h-16 items-end gap-3 rounded-2xl border border-line bg-surface/85 px-3.5 pb-3 shadow-[0_24px_60px_-24px_rgba(0,0,0,0.9)] backdrop-blur-md',
         className,
       )}
     >
       {items.map((item) => (
-        <IconContainer mouseX={mouseX} key={item.title} {...item} />
+        <DockIcon key={item.title} mouseX={mouseX} {...item} />
       ))}
     </motion.div>
   );
 };
 
-function IconContainer({
-  mouseX,
-  title,
-  icon,
-  href,
-}: {
-  mouseX: MotionValue;
-  title: string;
-  icon: React.ReactNode;
-  href: string;
-}) {
+const DockIcon = ({ mouseX, title, icon, href }: DockItem & { mouseX: MotionValue<number> }) => {
   const ref = useRef<HTMLDivElement>(null);
 
-  const distance = useTransform(mouseX, (val) => {
+  const distance = useTransform(mouseX, (value) => {
     const bounds = ref.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
-
-    return val - bounds.x - bounds.width / 2;
+    return value - bounds.x - bounds.width / 2;
   });
 
-  const widthTransform = useTransform(distance, [-150, 0, 150], [40, 80, 40]);
-  const heightTransform = useTransform(distance, [-150, 0, 150], [40, 80, 40]);
-
-  const widthTransformIcon = useTransform(distance, [-150, 0, 150], [20, 40, 20]);
-  const heightTransformIcon = useTransform(distance, [-150, 0, 150], [20, 40, 20]);
-
-  const width = useSpring(widthTransform, {
-    mass: 0.1,
-    stiffness: 150,
-    damping: 12,
-  });
-  const height = useSpring(heightTransform, {
-    mass: 0.1,
-    stiffness: 150,
-    damping: 12,
-  });
-
-  const widthIcon = useSpring(widthTransformIcon, {
-    mass: 0.1,
-    stiffness: 150,
-    damping: 12,
-  });
-  const heightIcon = useSpring(heightTransformIcon, {
-    mass: 0.1,
-    stiffness: 150,
-    damping: 12,
-  });
+  const width = useSpring(useTransform(distance, [-150, 0, 150], [40, 80, 40]), spring);
+  const height = useSpring(useTransform(distance, [-150, 0, 150], [40, 80, 40]), spring);
+  const iconWidth = useSpring(useTransform(distance, [-150, 0, 150], [20, 40, 20]), spring);
+  const iconHeight = useSpring(useTransform(distance, [-150, 0, 150], [20, 40, 20]), spring);
 
   const [hovered, setHovered] = useState(false);
-  const isExternal = href.startsWith('http') || href.startsWith('mailto:');
+  const external = href.startsWith('http') || href.startsWith('mailto:');
 
   return (
-    <Link
+    <a
       href={href}
       aria-label={title}
-      target={isExternal ? '_blank' : undefined}
-      rel={isExternal ? 'noreferrer' : undefined}
+      target={external ? '_blank' : undefined}
+      rel={external ? 'noreferrer' : undefined}
       onFocus={() => setHovered(true)}
       onBlur={() => setHovered(false)}
+      className="rounded-full"
     >
       <motion.div
         ref={ref}
         style={{ width, height }}
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        className="aspect-square rounded-full bg-gray-200 dark:bg-black-100 border border-white/[0.2] center relative focus-within:ring-2 focus-within:ring-blue-100/50"
+        className={clx(
+          'relative flex aspect-square items-center justify-center rounded-full border transition-colors duration-200',
+          hovered
+            ? 'border-signal/60 bg-signal-soft text-signal'
+            : 'border-line-strong bg-surface-raised text-fg-muted',
+        )}
       >
         <AnimatePresence>
           {hovered && (
@@ -102,16 +79,16 @@ function IconContainer({
               initial={{ opacity: 0, y: 10, x: '-50%' }}
               animate={{ opacity: 1, y: 0, x: '-50%' }}
               exit={{ opacity: 0, y: 2, x: '-50%' }}
-              className="px-2 py-0.5 whitespace-pre rounded-[.25rem] bg-gray-100 dark:bg-black-200 dark:text-white text-neutral-700 absolute left-1/2 -translate-x-1/2 -bottom-10 w-fit text-xs"
+              className="pointer-events-none absolute -bottom-10 left-1/2 w-fit whitespace-pre rounded-md border border-line bg-surface-raised px-2 py-0.5 font-mono text-[11px] text-fg"
             >
               {title}
             </motion.div>
           )}
         </AnimatePresence>
-        <motion.div style={{ width: widthIcon, height: heightIcon }} className="flex items-center justify-center">
+        <motion.div style={{ width: iconWidth, height: iconHeight }} className="flex items-center justify-center">
           {icon}
         </motion.div>
       </motion.div>
-    </Link>
+    </a>
   );
-}
+};

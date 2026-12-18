@@ -1,17 +1,18 @@
 import React from 'react';
 
-import { Experience, Hero, Projects, ScrollToSection, Skills } from '@/components';
+import { About, ContactSection, Experience, Hero, Statement, Toolbox, Work, Writing } from '@/components';
 
 export default function Home() {
   return (
-    <main className="relative flex justify-center items-center flex-col overflow-hidden mx-auto">
-      <ScrollToSection />
-      <div className="w-full">
-        <Hero />
-        <Experience />
-        <Skills />
-        <Projects />
-      </div>
+    <main id="main">
+      <Hero />
+      <Statement />
+      <Experience />
+      <Work />
+      <Writing />
+      <Toolbox />
+      <About />
+      <ContactSection />
     </main>
   );
 }

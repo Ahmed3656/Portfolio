@@ -1,154 +1,167 @@
-export type Project = {
-  title: string;
-  src: string;
-  url: string;
-  description: string;
-  tech: string[];
-  priority?: number;
+export type ProjectLink = {
+  label: string;
+  href: string;
 };
 
-export const projects: Project[] = [
+export type FeaturedProject = {
+  id: string;
+  title: string;
+  kind: string;
+  summary: string;
+  points: string[];
+  tech: string[];
+  links: ProjectLink[];
+  image?: string;
+  imageAlt?: string;
+  badge?: string;
+  code?: string;
+};
+
+export type ArchivedProject = {
+  title: string;
+  description: string;
+  tech: string[];
+  links: ProjectLink[];
+};
+
+export const flagship: FeaturedProject = {
+  id: 'nxtpro',
+  title: 'NxtPro',
+  kind: 'Graduation project · Football talent discovery',
+  summary:
+    'A mobile platform that connects young football players with scouts and clubs across Egypt and Africa: profiles, video reels, events, messaging and AI-assisted scouting.',
+  points: [
+    'Designed the system architecture and the PostgreSQL schema for the social, scouting, messaging, moderation and events domains',
+    'A NestJS monolith behind an API gateway handles users, profiles and posts, search, messaging and JWT auth',
+    'Redis and BullMQ hand slow work to Python AI services for video analysis and scoring, and to a recommendation service for feed ranking; both write results back to PostgreSQL',
+    'Cloudflare serves static assets and video, Firebase Cloud Messaging sends push notifications, and every service runs on Kubernetes',
+  ],
+  tech: [
+    'NestJS',
+    'PostgreSQL',
+    'Redis',
+    'BullMQ',
+    'Python AI services',
+    'Cloudflare',
+    'Firebase',
+    'Kubernetes',
+    'React Native',
+  ],
+  links: [],
+  image: '/images/project17.png',
+  imageAlt: 'Four NxtPro app screens: home, a player profile, a video reel and the feed',
+};
+
+export const featuredProjects: FeaturedProject[] = [
   {
-    title: 'Football Talent Discovery Platform',
-    src: '/images/project17.png',
-    url: '#',
-    description:
-      'Designed a football scouting platform architecture with a monolith core, AI and notification services, PostgreSQL schemas, Redis/BullMQ jobs, moderation workflows, messaging, and scalable media processing.',
-    tech: ['NestJS', 'PostgreSQL', 'Redis', 'BullMQ', 'Microservices', 'System Design'],
-    priority: 1,
-  },
-  {
-    title: 'Clipie',
-    src: '/images/project15.png',
-    url: 'https://github.com/clipiexyz',
-    description:
-      'Created a social media platform using Next.js and Node.js, powered by GraphQL for optimized data delivery and structured with OOP principles for modularity and maintainability.',
-    tech: ['Next.js', 'Node.js', 'GraphQL', 'PostgreSQL', 'OOP'],
-    priority: 2,
-  },
-  {
-    title: 'iChat',
-    src: '/images/project10.png',
-    url: 'https://github.com/Ahmed3656/iChat',
-    description:
-      'Real-time chat application built with the MERN stack, using WebSocket messaging and custom RESTful APIs for data management.',
-    tech: ['MERN', 'WebSocket', 'REST API'],
-    priority: 2,
-  },
-  {
-    title: 'Portfolio',
-    src: '/images/project11.png',
-    url: 'https://github.com/Ahmed3656/Portfolio',
-    description:
-      'Personal portfolio built with Next.js, TypeScript, and Tailwind CSS, showcasing projects with responsive UI patterns and animated sections.',
-    tech: ['Next.js', 'TypeScript', 'Tailwind'],
-    priority: 2,
-  },
-  {
+    id: 'primecraft',
     title: 'Primecraft',
-    src: '/images/project16.png',
-    url: 'https://www.npmjs.com/package/primecraft',
-    description:
-      'An open-source npm package in TypeScript for generating large, cryptographically strong primes with probabilistic primality testing, safe prime support, and RSA-compatible outputs.',
-    tech: ['TypeScript', 'Node.js', 'npm', 'Cryptography', 'Parallelism', 'Prime Generation'],
-    priority: 1,
+    kind: 'Open-source npm package',
+    summary:
+      'A TypeScript library for generating cryptographically strong primes, with Miller–Rabin testing, safe primes and RSA-compatible output.',
+    points: [],
+    tech: ['TypeScript', 'BigInt', 'Cryptography', 'npm'],
+    links: [
+      { label: 'npm', href: 'https://www.npmjs.com/package/primecraft' },
+      { label: 'GitHub', href: 'https://github.com/Ahmed3656/primecraft' },
+    ],
+    code: `import { generateNormalPrime } from 'primecraft';
+
+// a single 512-bit prime
+const prime = await generateNormalPrime(512);`,
+  },
+  {
+    id: 'fos',
+    title: 'FOS',
+    kind: 'Operating system in C',
+    badge: '3rd of 140+ teams',
+    summary:
+      'Worked in a team to build a UNIX-like operating system in C: memory management, system calls, page-fault handling and concurrency primitives.',
+    points: [],
+    tech: ['C', 'Memory management', 'Concurrency'],
+    links: [{ label: 'GitHub', href: 'https://github.com/Ahmedd-Wahdan/OS' }],
+    image: '/images/project14.png',
+    imageAlt: 'The FOS kernel booting in the Bochs emulator',
+  },
+  {
+    id: 'map-routing',
+    title: 'Map Routing',
+    kind: 'Pathfinding engine',
+    badge: '1st overall',
+    summary:
+      'A C# application that answers shortest-route queries on real road maps using A* and super nodes, with an interactive visualizer.',
+    points: [],
+    tech: ['C#', '.NET', 'A*', 'Graphs'],
+    links: [{ label: 'GitHub', href: 'https://github.com/Ahmedd-Wahdan/Map_routing' }],
+    image: '/images/project3.png',
+    imageAlt: 'Map Routing visualizer showing a shortest path across a city road network',
+  },
+  {
+    id: 'clipie',
+    title: 'Clipie',
+    kind: 'Social platform',
+    summary:
+      'A social media platform with a Next.js frontend and a Node.js GraphQL API on PostgreSQL, built so clients fetch only the data they need.',
+    points: [],
+    tech: ['Next.js', 'Node.js', 'GraphQL', 'PostgreSQL'],
+    links: [{ label: 'GitHub', href: 'https://github.com/clipiexyz' }],
+    image: '/images/project15.png',
+    imageAlt: 'The Clipie discover feed',
+  },
+  {
+    id: 'ichat',
+    title: 'iChat',
+    kind: 'Real-time chat',
+    summary: 'A real-time chat application on the MERN stack, with WebSocket messaging and a custom REST API.',
+    points: [],
+    tech: ['React', 'Node.js', 'WebSockets', 'MongoDB'],
+    links: [
+      { label: 'Live', href: 'https://i-chat-rho.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/Ahmed3656/iChat' },
+    ],
+    image: '/images/project10.png',
+    imageAlt: 'The iChat conversation screen',
+  },
+];
+
+export const archivedProjects: ArchivedProject[] = [
+  {
+    title: 'Chill Chronicles',
+    description: 'MERN blog with authentication, profiles and full CRUD',
+    tech: ['MongoDB', 'Express', 'React', 'Node.js'],
+    links: [
+      { label: 'Live', href: 'https://chill-chronicles.vercel.app' },
+      { label: 'GitHub', href: 'https://github.com/Ahmed3656/Chill-chronicles' },
+    ],
   },
   {
     title: 'Word Frequency Counter',
-    src: '/images/project13.png',
-    url: '#',
-    description:
-      'Built a C++ tool leveraging hash maps for efficient word counting, trie data structures for autocomplete, and a Qt GUI for real-time interaction.',
-    tech: ['C++', 'Qt', 'Data Structures', 'Desktop Application'],
-    priority: 2,
-  },
-  {
-    title: 'FOS',
-    src: '/images/project14.png',
-    url: 'https://github.com/Ahmedd-Wahdan/OS',
-    description:
-      'Contributed to a UNIX-like operating system in C, implementing memory management, system calls, page fault handling, and concurrency mechanisms. Ranked 3rd among 140+ teams.',
-    tech: ['C', 'Unix', 'System Programming', 'Concurrency', 'Fault Handling'],
-    priority: 1,
-  },
-  {
-    title: 'Chill Chronicles',
-    src: '/images/project9.png',
-    url: 'https://github.com/Ahmed3656/Chill-chronicles',
-    description:
-      'Full CRUD blog site developed using the MERN stack, including user authentication, custom REST APIs, profile editing, and responsive front-end design.',
-    tech: ['MERN', 'Authentication', 'REST API'],
-    priority: 2,
+    description: 'Hash-map word counting and trie autocomplete with a Qt GUI',
+    tech: ['C++', 'Qt'],
+    links: [],
   },
   {
     title: 'Facebook Management System',
-    src: '/images/project12.png',
-    url: 'https://github.com/titoo04/FB-project',
-    description:
-      'Designed and implemented a Java social media management system using OOP principles and modular architecture.',
-    tech: ['Java', 'OOP', 'System Design'],
-    priority: 2,
-  },
-  {
-    title: 'Map Routing',
-    src: '/images/project3.png',
-    url: 'https://github.com/Ahmedd-Wahdan/Map_routing',
-    description:
-      'Developed a C# Windows Forms application using .NET, integrating A* and super nodes for efficient pathfinding with interactive map visualization. Ranked 1st overall.',
-    tech: ['C#', '.NET', 'WinForms', 'Data Structures'],
-    priority: 1,
+    description: 'Object-oriented social network management system',
+    tech: ['Java', 'OOP'],
+    links: [{ label: 'GitHub', href: 'https://github.com/titoo04/FB-project' }],
   },
   {
     title: 'Gemini Clone',
-    src: '/images/project8.png',
-    url: 'https://gemini-clone-blond.vercel.app/',
-    description:
-      "A React.js project inspired by Gemini, featuring AI-generated responses using Google's Gemini API with a clean HTML/CSS interaction style.",
-    tech: ['React.js', 'AI Integration', 'CSS'],
-    priority: 2,
+    description: "Chat interface on Google's Gemini API",
+    tech: ['React', 'Gemini API'],
+    links: [{ label: 'Live', href: 'https://gemini-clone-blond.vercel.app' }],
   },
   {
     title: 'Laptop Zone',
-    src: '/images/project7.png',
-    url: 'https://laptop-zone-website.vercel.app/',
-    description:
-      'React-based e-commerce site leveraging Bootstrap for straightforward navigation and a user-friendly shopping interface.',
-    tech: ['React.js', 'Bootstrap', 'E-commerce'],
-    priority: 2,
+    description: 'React e-commerce storefront',
+    tech: ['React', 'Bootstrap'],
+    links: [{ label: 'Live', href: 'https://laptop-zone-website.vercel.app' }],
   },
   {
-    title: 'To Do List',
-    src: '/images/project6.png',
-    url: 'https://ahmed3656.github.io/To-Do-List/',
-    description: 'React.js-powered to-do list focused on a simple productivity workflow.',
-    tech: ['React.js'],
-    priority: 2,
-  },
-  {
-    title: 'Elite Kicks',
-    src: '/images/project4.png',
-    url: 'https://ahmed3656.github.io/EliteKicks/index.html',
-    description:
-      'JavaScript-based e-commerce platform crafted with Bootstrap, delivering intuitive navigation and a clean shopping experience.',
-    tech: ['HTML', 'CSS', 'JavaScript', 'Bootstrap'],
-    priority: 2,
-  },
-  {
-    title: 'Tech Squad',
-    src: '/images/project2.png',
-    url: 'https://ahmed3656.github.io/Tech-Squad/',
-    description:
-      'Static website built with HTML5 and CSS3, featuring a clean layout and responsive design fundamentals.',
-    tech: ['HTML', 'CSS', 'HTML5', 'CSS3'],
-    priority: 2,
-  },
-  {
-    title: 'Gamer Spot',
-    src: '/images/project1.png',
-    url: 'https://ahmed3656.github.io/Gamer-Spot/',
-    description:
-      'A simple gaming-themed landing page developed using HTML and CSS with clear structure and visual appeal.',
-    tech: ['HTML', 'CSS'],
-    priority: 2,
+    title: 'This website',
+    description: 'Next.js, TypeScript, Tailwind CSS and Framer Motion',
+    tech: ['Next.js', 'TypeScript', 'Tailwind'],
+    links: [{ label: 'GitHub', href: 'https://github.com/Ahmed3656/Portfolio' }],
   },
 ];

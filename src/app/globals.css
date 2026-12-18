@@ -3,42 +3,107 @@
 @tailwind utilities;
 
 :root {
-  --background: #0a0a0a;
-  --foreground: #ededed;
+  --background: #0b0c0f;
+  --foreground: #ecedee;
 
   --black: #000000;
   --black-100: #000319;
   --black-200: rgba(17, 25, 40, 0.75);
   --black-300: rgba(255, 255, 255, 0.125);
-  
-  --white: #FFFFFF;
-  --white-100: #BEC1DD;
-  --white-200: #C1C2D3;
-  
-  --blue-100: #E4ECFF;
-  --purple: #CBACF9;
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --white: #ffffff;
+  --white-100: #bec1dd;
+  --white-200: #c1c2d3;
+
+  --blue-100: #e4ecff;
+  --purple: #cbacf9;
+
+  color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #3366ff;
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid #4d7cff;
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .text-pretty {
+    text-wrap: pretty;
+  }
+
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Mono-led headlines. */
+  .display {
+    font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-weight: 500;
+    letter-spacing: -0.04em;
+    line-height: 1.08;
+  }
+
+  /* Faint grid behind the hero, fading out towards the bottom. */
+  .bg-blueprint {
+    background-image:
+      linear-gradient(to right, rgba(236, 237, 238, 0.04) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(236, 237, 238, 0.04) 1px, transparent 1px);
+    background-size: 96px 96px;
+    mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
+    -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 80%);
+  }
+}
+
+/* Moving dashes along the architecture diagram's async arrows. */
+.flow-dash {
+  stroke-dasharray: 4 6;
+  animation: flow-dash 1.2s linear infinite;
+}
+
+@keyframes flow-dash {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+/* Blinking terminal caret. */
+.caret::after {
+  content: '_';
+  color: #4d7cff;
+  animation: caret-blink 1.1s steps(1) infinite;
+}
+
+@keyframes caret-blink {
+  50% {
+    opacity: 0;
   }
 }
 
@@ -48,6 +113,27 @@ body {
   align-items: center;
 }
 
-.rotate-y-180 {
-  transform: rotateY(180deg) !important;
+/* Above-the-fold entrance: pure CSS, so the hero is visible before JavaScript loads. */
+.rise {
+  animation: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+  animation-delay: var(--rise-delay, 0ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .flow-dash,
+  .caret::after {
+    animation: none;
+  }
 }
