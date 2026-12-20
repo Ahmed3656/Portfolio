@@ -14,6 +14,9 @@ const SPRING = 0.02;
 const DAMPING = 0.86;
 const CURSOR = 12;
 
+/** Trig can differ in the last digit between the server and the browser, so positions are rounded to match. */
+const round = (value: number) => Math.round(value * 100) / 100;
+
 /** Greedy circle packing: the biggest topic sits in the middle, and each next one is tucked in as close as it fits. */
 const pack = (items: { topic: string; count: number }[]): Bubble[] => {
   const placed: Bubble[] = [];
@@ -29,8 +32,8 @@ const pack = (items: { topic: string; count: number }[]): Bubble[] => {
       for (const anchor of placed) {
         for (let angle = 0; angle < 360; angle += 3) {
           const rad = (angle * Math.PI) / 180;
-          const x = anchor.x + Math.cos(rad) * (anchor.r + r + GAP);
-          const y = anchor.y + Math.sin(rad) * (anchor.r + r + GAP);
+          const x = round(anchor.x + Math.cos(rad) * (anchor.r + r + GAP));
+          const y = round(anchor.y - Math.sin(rad) * (anchor.r + r + GAP));
           if (placed.some((other) => Math.hypot(other.x - x, other.y - y) < other.r + r + GAP - 0.5)) continue;
           // Squash the vertical axis so the cluster spreads wide, which suits the card.
           const score = Math.hypot(x, y * 1.8);
